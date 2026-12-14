@@ -1,0 +1,106 @@
+{
+  "intent": {
+    "addr": "~/calc \u00b7 aladdin",
+    "spot": [
+      0.0234,
+      0.0826,
+      0.9156,
+      0.2791
+    ],
+    "exits": [
+      0
+    ]
+  },
+  "plan": {
+    "addr": "~/calc \u00b7 plan approval",
+    "spot": [
+      0.0234,
+      0.0765,
+      0.9349,
+      0.2488
+    ],
+    "exits": [
+      2,
+      3,
+      0,
+      0
+    ]
+  },
+  "red": {
+    "addr": "~/calc \u00b7 RED \u00b7 worktree S1-01-T1",
+    "spot": [
+      0.0234,
+      0.3809,
+      0.8688,
+      0.1093
+    ],
+    "exits": [
+      2,
+      0
+    ]
+  },
+  "green": {
+    "addr": "~/calc \u00b7 GREEN \u00b7 worktree S1-01-T1",
+    "spot": [
+      0.0234,
+      0.2696,
+      0.8856,
+      0.1192
+    ],
+    "exits": [
+      2,
+      0
+    ]
+  },
+  "gates": {
+    "addr": "~/calc \u00b7 the standards matrix",
+    "spot": [
+      0.0234,
+      0.5395,
+      0.8875,
+      0.2791
+    ],
+    "exits": [
+      2
+    ]
+  },
+  "scope": {
+    "addr": "~/calc \u00b7 task scope",
+    "spot": [
+      0.0234,
+      0.3826,
+      0.9156,
+      0.2267
+    ],
+    "exits": [
+      2
+    ]
+  },
+  "modules": {
+    "addr": "~/calc \u00b7 modules and distros",
+    "spot": [
+      0.0234,
+      0.4684,
+      0.4234,
+      0.1221
+    ],
+    "exits": [
+      0,
+      0,
+      0
+    ]
+  },
+  "hosts": {
+    "addr": "aloop \u00b7 hosts",
+    "spot": [
+      0.0234,
+      0.6972,
+      0.7361,
+      0.2203
+    ],
+    "exits": [
+      0,
+      0
+    ]
+  }
+}

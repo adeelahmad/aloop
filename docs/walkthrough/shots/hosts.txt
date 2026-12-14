@@ -1,0 +1,12 @@
+$ aloop capabilities
+> claude    usage=exact  compaction=advertised  live_messaging=none  lifecycle=hooks  gate_blocking=native
+> codex     usage=exact; cache write not reported  compaction=unknown  live_messaging=none  lifecycle=hooks + agentic bind  gate_blocking=native
+> dsh       usage=exact; retried attempts and web-search requests not reported  compaction=advertised  live_messaging=advertised  lifecycle=plugin events + aloop bind  gate_blocking=native
+> opencode  usage=exact  compaction=unknown  live_messaging=none  lifecycle=plugin events  gate_blocking=outer
+  exit 0
+$ aloop host check
+> claude    interface complete · gates enforced: native
+> codex     interface complete · gates enforced: native
+> dsh       interface complete · gates enforced: native
+> opencode  interface complete · gates enforced: outer
+  exit 0

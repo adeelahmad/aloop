@@ -1,0 +1,13 @@
+# the GREEN worker 'passes' by adding #[ignore] to the test
+$ aloop gate-green-verify    # SubagentStop: the green-worker stops
+  [gate-green-verify] comms ok: latest output.md block is a well-formed 'green-worker' report in s1-01-calc
+> BLOCK[gate-green-verify]: test-suppression pattern present (no #[ignore]/cfg(not(test)))
+  exit 2
+# the least code that passes: a - b
+$ aloop gate-green-verify    # SubagentStop: the green-worker stops
+  [gate-green-verify] comms ok: latest output.md block is a well-formed 'green-worker' report in s1-01-calc
+  [gate-green-verify] running 1 gate command(s) from standards.md
+  [gate-green-verify] matrix: cargo test --workspace
+> test sub_works ... ok
+> [gate-green-verify] GREEN verified: matrix green, in scope, no suppression
+  exit 0

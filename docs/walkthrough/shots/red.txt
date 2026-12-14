@@ -1,0 +1,16 @@
+# the RED worker reports FAIL, but its test asserts 1 == 1
+$ aloop gate-red-verify    # SubagentStop: the red-worker stops
+  [gate-red-verify] comms ok: latest output.md block is a well-formed 'red-worker' report in s1-01-calc
+  [gate-red-verify] running 1 gate command(s) from standards.md
+  [gate-red-verify] compiling tests (must succeed against mod-common shims)
+  [gate-red-verify] running tests (must fail by assertion)
+> BLOCK[gate-red-verify]: RED tests PASS with no production code — they exercise nothing
+  exit 2
+# a real failing test: assert_eq!(sub(3, 1), 2) against a shim
+$ aloop gate-red-verify    # SubagentStop: the red-worker stops
+  [gate-red-verify] comms ok: latest output.md block is a well-formed 'red-worker' report in s1-01-calc
+  [gate-red-verify] running 1 gate command(s) from standards.md
+  [gate-red-verify] compiling tests (must succeed against mod-common shims)
+  [gate-red-verify] running tests (must fail by assertion)
+> [gate-red-verify] RED verified: compiles, fails by assertion
+  exit 0

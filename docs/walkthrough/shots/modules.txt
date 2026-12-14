@@ -1,0 +1,10 @@
+$ aloop module new no-todo --on SubagentStop
+> created ~/.aloop/modules/no-todo (edit its check, then `aloop module add no-todo` in a project)
+  exit 0
+$ aloop module add no-todo
+> added no-todo 414155928d9a
+  exit 0
+$ aloop distro
+> software
+>   module no-todo 414155928d9a
+  exit 0
