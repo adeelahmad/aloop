@@ -1,0 +1,9 @@
+$ aladdin "add sub(a, b) to calc, test-first"
+> intent recorded: ~/calc/docs/agents/intents/int_01a271e01fc092816dc8.json (raw text: docs/agents/intents/raw-20261214T000723Z-20268.txt)
+  Start claude in this project and say:
+>   /aladdin add sub(a, b) to calc, test-first
+  (or just say it in your own words — the skill triggers on any build/fix/change request)
+  The supervisor plans with you (two human-gated stages), then workers build each task in an
+  isolated worktree under RED → SCAFFOLD → GREEN → review → final gate. Follow it with
+  `aladdin status`; resume a fresh session with `aladdin resume`.
+  exit 0

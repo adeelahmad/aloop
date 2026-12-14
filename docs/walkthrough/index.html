@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>aloop — feature walkthrough</title>
+<meta name="description" content="aloop, one scroll at a time: one line of intent, a plan you approve, tests first, gates that decide, workers in their own worktrees, modules and four hosts. Every screen is a real run.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1A73E8">
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://aloop.adeelahmad.net/walkthrough/">
+<meta property="og:title" content="aloop, one scroll at a time">
+<meta property="og:description" content="Every gate on a real run: models explore, gates decide.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aloop.adeelahmad.net/walkthrough/">
+<meta property="og:image" content="https://raw.githubusercontent.com/adeelahmad/aloop/master/docs/brand/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="walkthrough.css">
+<script src="walkthrough.js"></script>
+</head>
+<body>
+<header class="ft-top">
+  <a class="word" href="../" aria-label="Aladdin, the aloop home page">Aladdin<span class="bar"><span class="b"></span><span class="r"></span><span class="g"></span><span class="y"></span></span></a>
+  <nav class="ft-tools"><a class="ft-pill" href="https://github.com/adeelahmad/aloop">GitHub</a><a class="ft-pill primary" href="../#start">Quick start</a></nav>
+</header>
+<main class="ft" id="ft">
+  <section class="ft-intro" data-id="intro">
+    <p class="ft-eyebrow">Feature walkthrough</p>
+    <h1 class="ft-hero">One line of intent.<br><span class="blue">Every gate</span>, one scroll at a time.</h1>
+    <p class="ft-lede">aloop is a kernel for your harness. Scroll, and each screen puts itself together: every one is aloop’s own output on a real run, a small Rust project built test-first.</p>
+    <p class="ft-scroll">Scroll</p>
+  </section>
+
+  <section class="ft-ch" data-id="intent" data-addr="~/calc · aladdin" data-proof="intent recorded" data-spot="0.0234,0.0826,0.9156,0.2791">
+    <div class="ft-copy"><p class="ft-eyebrow">Intent</p>
+      <h2>Say what you want. One line.</h2>
+      <p>The intent becomes an Intent Contract with its own id, kept in the repo. Nothing is launched and no model is called yet: the loop runs inside your harness, under its hooks.</p>
+      <p class="ft-tech">aladdin "&lt;intent&gt;" · Intent Contract · int_ id</p></div>
+    <figure class="ft-shot"><img src="shots/intent.webp" width="1920" height="1290" loading="lazy" decoding="async" alt="A terminal: aladdin records the intent as docs/agents/intents/int_….json and says to start the run with /aladdin in Claude Code."><figcaption>The intent, recorded with its own id.</figcaption></figure>
+  </section>
+
+  <section class="ft-ch" data-id="plan" data-addr="~/calc · plan approval" data-proof="has not approved the plan of S1" data-spot="0.0234,0.0765,0.9349,0.2488">
+    <div class="ft-copy"><p class="ft-eyebrow">Plan approval</p>
+      <h2>No worker starts before the plan is granted.</h2>
+      <p>The dispatch gate refuses every worker of a sprint until its plan is granted. In reviewed mode you approve the exact plan with a one-time code, typed in your own words; a supervisor cannot type it for you.</p>
+      <p class="ft-tech">gate-dispatch · approve S1 &lt;code&gt; · plan.approved</p></div>
+    <figure class="ft-shot"><img src="shots/plan.webp" width="1920" height="1290" loading="lazy" decoding="async" alt="A terminal: gate-dispatch blocks a green-worker because the human has not approved the plan of S1; after the human types approve S1 with its code, the same spawn is admitted."><figcaption>Blocked, then admitted after the human’s own line.</figcaption></figure>
+  </section>
+
+  <section class="ft-ch" data-id="red" data-addr="~/calc · RED · worktree S1-01-T1" data-proof="RED tests PASS with no production code" data-spot="0.0234,0.3809,0.8688,0.1093">
+    <div class="ft-copy"><p class="ft-eyebrow">RED</p>
+      <h2>Tests first. Tests that can fail.</h2>
+      <p>The RED gate runs the tests itself. A test that passes with no production code exercises nothing, so it is blocked, whatever the worker’s report says. A real one compiles and fails by assertion.</p>
+      <p class="ft-tech">gate-red-verify · fails by assertion · mod-common shims</p></div>
+    <figure class="ft-shot"><img src="shots/red.webp" width="1920" height="1290" loading="lazy" decoding="async" alt="A terminal: gate-red-verify blocks a RED whose test asserts 1 == 1 (RED tests PASS with no production code), then verifies a real failing test."><figcaption>The report said FAIL. The gate ran it.</figcaption></figure>
+  </section>
+
+  <section class="ft-ch" data-id="green" data-addr="~/calc · GREEN · worktree S1-01-T1" data-proof="test-suppression pattern present" data-spot="0.0234,0.2696,0.8856,0.1192">
+    <div class="ft-copy"><p class="ft-eyebrow">GREEN</p>
+      <h2>The least code that passes. No skipping.</h2>
+      <p>GREEN may make the tests pass, never silence them. An <code>#[ignore]</code> or a <code>cfg(not(test))</code> is blocked; real code is verified: the matrix green, in scope, no suppression.</p>
+      <p class="ft-tech">gate-green-verify · no suppression</p></div>
+    <figure class="ft-shot"><img src="shots/green.webp" width="1920" height="1290" loading="lazy" decoding="async" alt="A terminal: gate-green-verify blocks a GREEN that adds #[ignore], then verifies the real implementation: matrix green, in scope, no suppression."><figcaption>Skipping the test is caught at once.</figcaption></figure>
+  </section>
+
+  <section class="ft-ch" data-id="gates" data-addr="~/calc · the standards matrix" data-proof="matrix command failed" data-spot="0.0234,0.5395,0.8875,0.2791">
+    <div class="ft-copy"><p class="ft-eyebrow">Gates decide</p>
+      <h2>“Done” is a claim. The gate checks it.</h2>
+      <p>The worker reports PASS. The gate runs the project’s own standards matrix, sees <code>sub(3, 1)</code> return 4, and blocks the stop. Models explore. Gates decide.</p>
+      <p class="ft-tech">standards.md · cargo test --workspace · exit 2 blocks</p></div>
+    <figure class="ft-shot"><img src="shots/gates.webp" width="1920" height="1290" loading="lazy" decoding="async" alt="A terminal: gate-green-verify runs cargo test, sub_works fails with left 4, right 2, and the gate blocks: matrix command failed."><figcaption>left: 4, right: 2. Blocked.</figcaption></figure>
+  </section>
+
+  <section class="ft-ch" data-id="scope" data-addr="~/calc · task scope" data-proof="out-of-scope path: build.rs" data-spot="0.0234,0.3826,0.9156,0.2267">
+    <div class="ft-copy"><p class="ft-eyebrow">Worktrees and scope</p>
+      <h2>Each worker stays in its lane.</h2>
+      <p>Every task runs in its own git worktree and may touch only the files its plan names. A worker that also writes a build script is blocked, and main never sees it.</p>
+      <p class="ft-tech">worktree per task · SCOPE_GLOBS · out-of-scope block</p></div>
+    <figure class="ft-shot"><img src="shots/scope.webp" width="1920" height="1290" loading="lazy" decoding="async" alt="A terminal: gate-green-verify blocks a GREEN diff that touches the out-of-scope path build.rs."><figcaption>build.rs was not in the task.</figcaption></figure>
+  </section>
+
+  <section class="ft-ch" data-id="modules" data-addr="~/calc · modules and distros" data-proof="module no-todo" data-spot="0.0234,0.4684,0.4234,0.1221">
+    <div class="ft-copy"><p class="ft-eyebrow">Modules and distros</p>
+      <h2>Build your own Module.</h2>
+      <p>The kernel’s gates stay fixed. A module adds the checks your project needs, pinned to its sha256 and run beside the core gates, never instead of one. A distro bundles modules, roles and skills; <code>software</code>, the TDD loop, is the default.</p>
+      <p class="ft-tech">aloop module new · aloop module add · aloop distro</p></div>
+    <figure class="ft-shot"><img src="shots/modules.webp" width="1920" height="1290" loading="lazy" decoding="async" alt="A terminal: aloop module new no-todo scaffolds a module, aloop module add pins it to a hash, and aloop distro shows the software distro running module no-todo."><figcaption>A new module, pinned and running.</figcaption></figure>
+  </section>
+
+  <section class="ft-ch" data-id="hosts" data-addr="aloop · hosts" data-proof="interface complete" data-spot="0.0234,0.6972,0.7361,0.2203">
+    <div class="ft-copy"><p class="ft-eyebrow">Hosts</p>
+      <h2>One kernel. Four harnesses.</h2>
+      <p>Claude Code, Codex, OpenCode and DeepSeek Harness each implement the whole host interface, and every one enforces the gates: natively through its hooks, or from outside.</p>
+      <p class="ft-tech">aloop capabilities · aloop host check</p></div>
+    <figure class="ft-shot"><img src="shots/hosts.webp" width="1920" height="1290" loading="lazy" decoding="async" alt="A terminal: aloop capabilities lists claude, codex, dsh and opencode; aloop host check reports each interface complete with gates enforced."><figcaption>Every host: interface complete, gates enforced.</figcaption></figure>
+  </section>
+
+  <section class="ft-end" data-id="end">
+    <h2 class="ft-hero ft-endh">Models explore.<br><span class="gold">Gates decide.</span></h2>
+    <p class="ft-lede">One line of intent becomes merged, tested, auditable code.</p>
+    <div class="ft-mosaic" aria-hidden="true"></div>
+    <p class="ft-ctas"><a class="ft-cta" href="../#start">Quick start</a> <a class="ft-cta ft-cta2" href="https://github.com/adeelahmad/aloop">Read the code</a></p>
+    <p class="ft-note">Every screen is a real run, recorded by <code>scripts/site/walkthrough_shots.py</code>; paths are shortened.</p>
+  </section>
+</main>
+</body>
+</html>

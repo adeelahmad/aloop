@@ -1,0 +1,14 @@
+$ aloop gate-dispatch    # PreToolUse: the supervisor spawns a green-worker
+> BLOCK[dispatch]: dispatch green-worker of S1-01-T1: the human has not approved the plan of S1: nothing of it is dispatched before they do.
+    To get it: run `aloop events authority --initiated-by "<their name>" --scope "S1" --sprint 1`: autonomous by default, the human's typed intent grants it with no line to type (M11.2); an intent the …
+  exit 2
+$ aloop events authority --sprint 1 …
+> ASK[events]: The approval of S1's plan is the human's own decision: they reply  approve S1 78da41c5  (the code names exactly this plan), then run this again
+  exit 3
+# the human types, in their own words:  approve S1 78da41c5
+$ aloop events authority --sprint 1 …
+> [events] S1: the human's plan approval recorded (code 78da41c5)
+  81524f415f864334be60d24066069970
+  exit 0
+$ aloop gate-dispatch    # the same spawn, now
+  exit 0

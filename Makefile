@@ -114,6 +114,7 @@ test-hosts: ## Budget/worktree regression + Codex hooks emulation + OpenCode and
 	python3 scripts/test/host-swap.test.py
 	python3 scripts/test/aladdin-cli.test.py
 	python3 scripts/test/site.test.py
+	python3 scripts/test/walkthrough.test.py
 	python3 scripts/test/readme.test.py
 	python3 scripts/test/layout.test.py
 	plugin/libexec/layout check

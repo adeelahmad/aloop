@@ -1,0 +1,12 @@
+# the worker says done and reports PASS; sub() still adds
+$ aloop gate-green-verify    # SubagentStop: the green-worker stops
+  [gate-green-verify] comms ok: latest output.md block is a well-formed 'green-worker' report in s1-01-calc
+  [gate-green-verify] running 1 gate command(s) from standards.md
+  [gate-green-verify] matrix: cargo test --workspace
+> test sub_works ... FAILED
+  thread 'sub_works' panicked at tests/sub.rs:3:5:
+> assertion `left == right` failed
+>   left: 4
+>  right: 2
+> BLOCK[gate-green-verify]: matrix command failed: cargo test --workspace
+  exit 2

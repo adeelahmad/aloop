@@ -22,6 +22,10 @@ tag in lockstep. Tag releases as `vMAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+### Added
+
+- Site: a feature walkthrough at `/walkthrough/`, an apple.com-style scroll story over real aloop runs (intent, plan approval, RED, GREEN, gates, scope, modules, hosts); screens recorded by `scripts/site/walkthrough_shots.py`, checked by `scripts/test/walkthrough.test.py`.
+
 ## [0.14.0] - 2026-11-22
 
 Highlights: **aloop installs on claude.ai.** Adding the `adeelahmad/aloop` marketplace on claude.ai failed
